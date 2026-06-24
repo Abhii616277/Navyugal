@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Navyugal</title>
+  <meta name="description" content="Admin dashboard for managing vendors and customers on the Navyugal platform." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .main-content { background: transparent; }
+
+    .section-card { background: var(--bg-card); backdrop-filter: blur(var(--blur-md));
+      border: 1px solid var(--border-glass); border-radius: var(--radius-lg); }
+
+    .dash-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .dash-greeting { font-family: var(--font-head); font-size: 1.05rem; color: var(--text-secondary); }
+    .dash-greeting strong { color: var(--text-primary); font-size: 1.5rem; display: block; margin-bottom: 2px; }
+
+    /* Sidebar mobile close btn */
+    .sidebar-toggle {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 900px) { .sidebar-toggle { display: block; } }
+
+    .gst-col { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="page-bg"><div class="blob-3"></div></div>
+
+  <div class="page-wrapper" style="flex-direction:row;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <span style="background:linear-gradient(135deg,var(--clr-primary),var(--clr-secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Navyugal</span>
+      </div>
+
+      <div class="sidebar-section-title">Overview</div>
+      <a href="admin-dashboard.html" class="sidebar-link active">
+        <span class="link-icon">📊</span> Dashboard
+      </a>
+
+      <div class="sidebar-section-title">Management</div>
+      <a href="#" class="sidebar-link" onclick="switchTab('vendors-panel',event)">
+        <span class="link-icon">🏢</span> Vendors
+      </a>
+      <a href="#" class="sidebar-link" onclick="switchTab('customers-panel',event)">
+        <span class="link-icon">👥</span> Customers
+      </a>
+
+      <div class="sidebar-section-title">System</div>
+      <a href="index.html" class="sidebar-link">
+        <span class="link-icon">🏠</span> Home
+      </a>
+      <a href="#" class="sidebar-link" id="logout-btn">
+        <span class="link-icon">🚪</span> Logout
+      </a>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar">A</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="admin-name">Administrator</div>
+            <div class="sidebar-user-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" style="position:relative;z-index:1;">
+      <!-- Top bar -->
+      <div class="dash-topbar">
+        <div class="dash-greeting">
+          <strong>Admin Dashboard</strong>
+          Manage your platform users
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <span id="dash-time" style="font-size:0.8rem;color:var(--text-muted);"></span>
+          <button class="btn btn-secondary btn-sm" id="refresh-btn">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid mb-24">
+        <div class="glass-card stat-card">
+          <div class="stat-icon purple">🏢</div>
+          <div>
+            <div class="stat-number" id="stat-total-vendors">0</div>
+            <div class="stat-label">Total Vendors</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon cyan">✅</div>
+          <div>
+            <div class="stat-number" id="stat-verified-vendors">0</div>
+            <div class="stat-label">Verified Vendors</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon green">👥</div>
+          <div>
+            <div class="stat-number" id="stat-total-customers">0</div>
+            <div class="stat-label">Total Customers</div>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon red">⏳</div>
+          <div>
+            <div class="stat-number" id="stat-pending">0</div>
+            <div class="stat-label">Pending Reviews</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="vendors-panel" id="tab-vendors">🏢 Vendors</button>
+        <button class="tab-btn" data-tab="customers-panel" id="tab-customers">👥 Customers</button>
+      </div>
+
+      <!-- Vendors Panel -->
+      <div class="tab-panel active" id="vendors-panel">
+        <div class="section-card glass-card">
+          <div class="section-header">
+            <div class="section-title">Vendor Management</div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span class="badge badge-info" id="vendor-count-badge">0 total</span>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-input-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="vendor-search" class="form-control" placeholder="Search vendors..." />
+            </div>
+            <select class="filter-select" id="vendor-filter">
+              <option value="all">All Status</option>
+              <option value="pending">⏳ Pending</option>
+              <option value="verified">✅ Verified</option>
+              <option value="rejected">❌ Rejected</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Vendor Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>GST Number</th>
+                  <th>Status</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="vendor-tbody">
+                <tr><td colspan="7" class="table-empty">📭 No vendors registered yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Customers Panel -->
+      <div class="tab-panel" id="customers-panel">
+        <div class="section-card glass-card">
+          <div class="section-header">
+            <div class="section-title">Customer Management</div>
+            <div style="display:flex;gap:10px;align-items:center;">
+              <span class="badge badge-info" id="customer-count-badge">0 total</span>
+            </div>
+          </div>
+
+          <div class="filter-bar">
+            <div class="search-input-wrapper">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="customer-search" class="form-control" placeholder="Search customers..." />
+            </div>
+            <select class="filter-select" id="customer-filter">
+              <option value="all">All Status</option>
+              <option value="pending">⏳ Pending</option>
+              <option value="verified">✅ Verified</option>
+              <option value="rejected">❌ Rejected</option>
+            </select>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Customer Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Status</th>
+                  <th>Registered</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customer-tbody">
+                <tr><td colspan="6" class="table-empty">📭 No customers registered yet</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // Clock
+    function updateClock() {
+      const el = document.getElementById('dash-time');
+      if (el) el.textContent = new Date().toLocaleTimeString('en-IN');
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // Refresh
+    document.getElementById('refresh-btn')?.addEventListener('click', () => {
+      location.reload();
+    });
+
+    // Sidebar tab switch helper
+    function switchTab(tabId, e) {
+      if (e) e.preventDefault();
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const tabBtn = document.querySelector(`[data-tab="${tabId}"]`);
+      if (tabBtn) tabBtn.classList.add('active');
+      document.getElementById(tabId)?.classList.add('active');
+
+      // Trigger re-render
+      const event = new Event('click');
+      tabBtn?.dispatchEvent(event);
+    }
+
+    // Update count badges after load
+    setTimeout(() => {
+      const vCount = getAllVendors().length;
+      const cCount = getAllCustomers().length;
+      document.getElementById('vendor-count-badge').textContent   = `${vCount} total`;
+      document.getElementById('customer-count-badge').textContent = `${cCount} total`;
+    }, 100);
+  </script>
+</body>
+</html>

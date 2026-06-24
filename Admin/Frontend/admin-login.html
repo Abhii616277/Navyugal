@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login — Navyugal</title>
+  <meta name="description" content="Secure admin login for the Navyugal portal." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .login-split {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left decorative panel */
+    .login-left {
+      flex: 1;
+      background: linear-gradient(145deg, rgba(108,99,255,0.15), rgba(0,212,255,0.08));
+      border-right: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-left::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: var(--clr-primary);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.12;
+      top: -100px; left: -100px;
+    }
+
+    .login-left .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+      letter-spacing: -0.02em;
+    }
+
+    .login-left .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .login-left .brand span { color: var(--clr-primary); }
+
+    .login-left h2 {
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .login-left p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 380px;
+    }
+
+    .left-features {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .left-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+    }
+
+    .left-feature-item .feat-icon {
+      font-size: 1.4rem;
+      width: 36px;
+      text-align: center;
+    }
+
+    .left-feature-item .feat-text { font-size: 0.88rem; color: var(--text-secondary); }
+    .left-feature-item .feat-title { font-weight: 600; color: var(--text-primary); font-size: 0.92rem; }
+
+    /* Right login form */
+    .login-right {
+      width: 480px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 48px;
+    }
+
+    .login-right .auth-container { max-width: 100%; }
+
+    .admin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--clr-primary-lt);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .login-left { display: none; }
+      .login-right { width: 100%; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg"><div class="blob-3"></div></div>
+
+  <div class="login-split">
+    <!-- Left brand panel -->
+    <div class="login-left">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <span>Navyu</span>gal
+      </div>
+      <h2>Admin Control<br />Center</h2>
+      <p>Securely manage your entire platform — verify vendors, approve customers, and maintain full oversight.</p>
+
+      <div class="left-features">
+        <div class="left-feature-item">
+          <span class="feat-icon">🛡️</span>
+          <div>
+            <div class="feat-title">Secure Access</div>
+            <div class="feat-text">Role-based authentication</div>
+          </div>
+        </div>
+        <div class="left-feature-item">
+          <span class="feat-icon">📊</span>
+          <div>
+            <div class="feat-title">Dashboard Analytics</div>
+            <div class="feat-text">Real-time user management</div>
+          </div>
+        </div>
+        <div class="left-feature-item">
+          <span class="feat-icon">✅</span>
+          <div>
+            <div class="feat-title">Verification Control</div>
+            <div class="feat-text">Approve or reject with one click</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="login-right">
+      <div class="auth-container anim-fade-up">
+        <div class="auth-card glass-card">
+          <div class="auth-header">
+            <img class="auth-logo" src="assets/logo.png" alt="Logo" />
+            <div class="admin-badge">🛡️ Admin Portal</div>
+            <h1 class="auth-title">Welcome Back</h1>
+            <p class="auth-subtitle">Sign in with your admin credentials</p>
+          </div>
+
+          <form id="admin-login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="a-uid">Admin UID</label>
+              <div class="input-icon-wrapper">
+                <span class="field-icon">🆔</span>
+                <input
+                  type="text"
+                  id="a-uid"
+                  class="form-control"
+                  placeholder="Enter Admin UID"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="form-error">Admin UID is required</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="a-phone">Mobile Phone Number</label>
+              <div class="input-icon-wrapper">
+                <span class="field-icon">📞</span>
+                <input
+                  type="tel"
+                  id="a-phone"
+                  class="form-control"
+                  placeholder="Enter linked mobile number"
+                  autocomplete="tel"
+                />
+              </div>
+              <div class="form-error">Valid mobile number required</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="a-password">Password</label>
+              <div class="input-icon-wrapper input-with-eye">
+                <span class="field-icon">🔒</span>
+                <input
+                  type="password"
+                  id="a-password"
+                  class="form-control"
+                  placeholder="Enter password"
+                  autocomplete="current-password"
+                />
+                <button type="button" class="toggle-pw" aria-label="Toggle password visibility">👁️</button>
+              </div>
+              <div class="form-error">Password is required</div>
+            </div>
+
+            <div class="d-flex justify-between items-center mb-24" style="font-size:0.85rem;">
+              <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                <input type="checkbox" id="a-remember" style="accent-color:var(--clr-primary);" />
+                <span style="color:var(--text-secondary);">Remember me</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg">
+              🔐 Sign In to Admin
+            </button>
+          </form>
+
+          <div class="auth-footer">
+            <a href="index.html">← Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OTP Verification Modal -->
+  <div id="otp-modal" style="position:fixed;inset:0;background:rgba(0,0,0,0.7);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px;">
+    <div class="glass-card" style="max-width:400px;width:100%;padding:40px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+      <h2 style="font-family:var(--font-head);font-size:1.5rem;font-weight:700;margin-bottom:12px;color:var(--clr-primary-lt);">Admin Verification</h2>
+      <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.6;margin-bottom:24px;">
+        A 6-digit verification code has been sent to the Admin's registered email address.
+      </p>
+      <form id="otp-verify-form" novalidate>
+        <div class="form-group" style="margin-bottom:24px;">
+          <input type="text" id="a-otp-code" class="form-control" placeholder="******" maxlength="6" style="text-align:center;font-size:1.8rem;letter-spacing:6px;font-weight:700;" autocomplete="off" />
+          <div class="form-error" id="otp-modal-error" style="margin-top:8px;"></div>
+        </div>
+        <div style="display:flex;gap:16px;">
+          <button type="button" id="otp-cancel-btn" class="btn btn-secondary" style="flex:1;cursor:pointer;">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;cursor:pointer;">Verify</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      initPasswordToggles();
+
+      // Redirect if already logged in as admin
+      const s = getSession();
+      if (s?.role === 'admin') window.location.href = 'admin-dashboard.html';
+
+      const form = document.getElementById('admin-login-form');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const btn   = form.querySelector('[type="submit"]');
+        const uid   = document.getElementById('a-uid').value.trim();
+        const phone = document.getElementById('a-phone').value.trim();
+        const pw    = document.getElementById('a-password').value;
+
+        let valid = true;
+
+        if (!uid) {
+          showFieldError(document.getElementById('a-uid'), 'Admin UID is required');
+          valid = false;
+        } else clearFieldError(document.getElementById('a-uid'));
+
+        if (!validatePhone(phone)) {
+          showFieldError(document.getElementById('a-phone'), 'Enter a valid 10-digit mobile number');
+          valid = false;
+        } else clearFieldError(document.getElementById('a-phone'));
+
+        if (!pw) {
+          showFieldError(document.getElementById('a-password'), 'Password is required');
+          valid = false;
+        } else clearFieldError(document.getElementById('a-password'));
+
+        if (!valid) return;
+
+        setButtonLoading(btn, true);
+
+        fetch('http://localhost:8000/api/admin/request-otp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ uid, password: pw, phone })
+        })
+        .then(res => {
+          if (!res.ok) {
+            return res.json().then(err => { throw new Error(err.detail || 'Login failed'); });
+          }
+          return res.json();
+        })
+        .then(() => {
+          showToast('Verification code sent!', 'success');
+          // Show OTP modal
+          document.getElementById('otp-modal').style.display = 'flex';
+          document.getElementById('a-otp-code').value = '';
+          document.getElementById('otp-modal-error').textContent = '';
+        })
+        .catch(err => {
+          showToast(err.message, 'error');
+          setButtonLoading(btn, false);
+        });
+      });
+
+      // Cancel button inside OTP Modal
+      document.getElementById('otp-cancel-btn')?.addEventListener('click', () => {
+        document.getElementById('otp-modal').style.display = 'none';
+        const btn = form.querySelector('[type="submit"]');
+        setButtonLoading(btn, false);
+      });
+
+      // Submit Verification Form inside OTP Modal
+      document.getElementById('otp-verify-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const otpCode = document.getElementById('a-otp-code').value.trim();
+        const errEl = document.getElementById('otp-modal-error');
+
+        if (!otpCode || otpCode.length !== 6) {
+          errEl.textContent = 'Please enter a valid 6-digit code';
+          errEl.style.display = 'block';
+          return;
+        }
+        errEl.textContent = '';
+
+        const uid   = document.getElementById('a-uid').value.trim();
+        const phone = document.getElementById('a-phone').value.trim();
+
+        fetch('http://localhost:8000/api/admin/verify-login-otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ uid, phone, otp: otpCode })
+        })
+        .then(res => {
+          if (!res.ok) {
+            return res.json().then(err => { throw new Error(err.detail || 'Verification failed'); });
+          }
+          return res.json();
+        })
+        .then(data => {
+          document.getElementById('otp-modal').style.display = 'none';
+          setSession({ role: 'admin', name: data.name, uid: data.uid, phone: data.phone, token: data.token });
+          showToast('Login successful! Redirecting...', 'success');
+          setTimeout(() => window.location.href = 'admin-dashboard.html', 1500);
+        })
+        .catch(err => {
+          errEl.textContent = err.message;
+          errEl.style.display = 'block';
+        });
+      });
+    });
+  </script>
+</body>
+</html>

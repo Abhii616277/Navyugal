@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Registration — Navyugal</title>
+  <meta name="description" content="Register as a vendor on Navyugal. Submit your business documents for verification." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .reg-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 24px 60px;
+    }
+
+    .reg-navbar {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 36px;
+    }
+
+    .reg-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .reg-brand img { width: 32px; height: 32px; object-fit: contain; }
+    .reg-brand span { color: var(--clr-secondary); }
+
+    .reg-card {
+      width: 100%;
+      max-width: 760px;
+      padding: 44px 48px;
+    }
+
+    @media (max-width: 600px) {
+      .reg-card { padding: 32px 20px; }
+    }
+
+    .reg-header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .vendor-badge-reg {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: rgba(0,212,255,0.10);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--clr-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    .reg-title {
+      font-family: var(--font-head);
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .reg-subtitle { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 24px;
+    }
+
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    .form-grid .form-group.full { grid-column: 1 / -1; }
+
+    .step-nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-glass);
+    }
+
+    .step-nav.with-back { justify-content: space-between; }
+
+    /* GST format hint */
+    .format-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: monospace;
+    }
+
+    /* Document section label */
+    .doc-section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--clr-secondary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(0,212,255,0.15);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg"><div class="blob-3"></div></div>
+
+  <div class="page-wrapper">
+    <main class="reg-page">
+      <!-- Mini navbar -->
+      <div class="reg-navbar">
+        <div class="reg-brand">
+          <img src="assets/logo.png" alt="Logo" />
+          <span>Navyu</span>gal
+        </div>
+        <a href="vendor-login.html" class="btn btn-secondary btn-sm">← Back to Login</a>
+      </div>
+
+      <div class="reg-card glass-card anim-fade-up">
+        <!-- Header -->
+        <div class="reg-header">
+          <div class="vendor-badge-reg">🏢 Vendor Registration</div>
+          <h1 class="reg-title">Register Your Business</h1>
+          <p class="reg-subtitle">Fill in your details and documents. Our team will verify within 24–48 hrs.</p>
+        </div>
+
+        <!-- Steps indicator -->
+        <div class="steps-bar" id="steps-bar">
+          <div class="step-item active" id="step-indicator-1">
+            <div class="step-circle">1</div>
+            <div class="step-label">Basic Info</div>
+          </div>
+          <div class="step-item" id="step-indicator-2">
+            <div class="step-circle">2</div>
+            <div class="step-label">Documents</div>
+          </div>
+          <div class="step-item" id="step-indicator-3">
+            <div class="step-circle">3</div>
+            <div class="step-label">Security</div>
+          </div>
+        </div>
+
+        <div style="text-align:right;font-size:0.8rem;color:var(--text-muted);margin-bottom:24px;">
+          <span id="step-counter">Step 1 of 3</span>
+        </div>
+
+        <form id="vendor-reg-form" novalidate>
+
+          <!-- ─── STEP 1: Basic Info ─── -->
+          <div id="step-1">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="vr-name">Full Name *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">👤</span>
+                  <input type="text" id="vr-name" class="form-control" placeholder="Your full legal name" />
+                </div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="vr-business">Business Name *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">🏢</span>
+                  <input type="text" id="vr-business" class="form-control" placeholder="Registered business name" />
+                </div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="vr-email">Business Email *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">✉️</span>
+                  <input type="email" id="vr-email" class="form-control" placeholder="you@business.com" />
+                </div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="vr-phone">Phone Number *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">📞</span>
+                  <input type="tel" id="vr-phone" class="form-control" placeholder="10-digit mobile number" maxlength="10" />
+                </div>
+                <div class="form-error"></div>
+              </div>
+            </div>
+
+            <div class="step-nav">
+              <button type="button" class="btn btn-primary" id="next-1">
+                Next: Documents →
+              </button>
+            </div>
+          </div>
+
+          <!-- ─── STEP 2: Documents ─── -->
+          <div id="step-2" class="d-none">
+            <div class="doc-section-label">📋 Government Documents & Verification</div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="vr-gst">GST Number *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">📄</span>
+                  <input type="text" id="vr-gst" class="form-control" placeholder="22AAAAA0000A1Z5" maxlength="15" style="text-transform:uppercase;" />
+                </div>
+                <div class="format-hint">Format: 22AAAAA0000A1Z5 (15 characters)</div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="vr-pan">PAN Card Number *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">🪪</span>
+                  <input type="text" id="vr-pan" class="form-control" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase;" />
+                </div>
+                <div class="format-hint">Format: ABCDE1234F (10 characters)</div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="vr-aadhaar">Aadhaar Card Number *</label>
+                <div class="input-icon-wrapper">
+                  <span class="field-icon">🆔</span>
+                  <input type="text" id="vr-aadhaar" class="form-control" placeholder="12-digit Aadhaar number" maxlength="12" />
+                </div>
+                <div class="format-hint">Format: 12-digit number (no spaces)</div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group full">
+                <label class="form-label" for="vr-cert">Service Certificate *</label>
+                <div class="file-upload-wrapper">
+                  <input type="file" id="vr-cert" accept=".pdf,.jpg,.jpeg,.png" />
+                  <div class="file-upload-area">
+                    <div class="upload-icon">📎</div>
+                    <p><strong>Click to upload</strong> or drag and drop</p>
+                    <p>PDF, JPG, PNG up to 5MB</p>
+                    <div class="file-name"></div>
+                  </div>
+                </div>
+                <div class="form-hint">Upload your service/business certificate for verification</div>
+              </div>
+            </div>
+
+            <div class="step-nav with-back">
+              <button type="button" class="btn btn-secondary" id="back-2">← Back</button>
+              <button type="button" class="btn btn-primary" id="next-2">Next: Security →</button>
+            </div>
+          </div>
+
+          <!-- ─── STEP 3: Security ─── -->
+          <div id="step-3" class="d-none">
+            <div class="doc-section-label">🔐 Account Security</div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="vr-pw">Password *</label>
+                <div class="input-with-eye">
+                  <input type="password" id="vr-pw" class="form-control" placeholder="Min 8 characters" />
+                  <button type="button" class="toggle-pw">👁️</button>
+                </div>
+                <div class="form-hint">Use a mix of letters, numbers & symbols</div>
+                <div class="form-error"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="vr-cpw">Confirm Password *</label>
+                <div class="input-with-eye">
+                  <input type="password" id="vr-cpw" class="form-control" placeholder="Repeat your password" />
+                  <button type="button" class="toggle-pw">👁️</button>
+                </div>
+                <div class="form-error"></div>
+              </div>
+            </div>
+
+            <!-- Password strength bar -->
+            <div class="form-group">
+              <label class="form-label">Password Strength</label>
+              <div style="height:6px;background:var(--bg-input);border-radius:4px;overflow:hidden;margin-top:4px;">
+                <div id="pw-strength-bar" style="height:100%;width:0%;border-radius:4px;transition:all .3s;background:var(--clr-danger);"></div>
+              </div>
+              <div id="pw-strength-text" style="font-size:0.75rem;color:var(--text-muted);margin-top:4px;"></div>
+            </div>
+
+            <!-- Summary card -->
+            <div class="glass-card" style="padding:20px;margin-bottom:24px;border-color:rgba(0,212,255,0.2);">
+              <div style="font-size:0.8rem;font-weight:600;color:var(--clr-secondary);margin-bottom:12px;">📋 Registration Summary</div>
+              <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.8;" id="reg-summary">
+                Your details will appear here after completing steps 1 & 2.
+              </div>
+            </div>
+
+            <div class="form-group">
+              <div class="form-check">
+                <input type="checkbox" id="vr-terms" class="form-check-input" />
+                <label for="vr-terms" class="form-check-label">
+                  I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                  I confirm all submitted information is accurate and authentic.
+                </label>
+              </div>
+            </div>
+
+            <div class="step-nav with-back">
+              <button type="button" class="btn btn-secondary" id="back-3">← Back</button>
+              <button type="submit" class="btn btn-primary btn-lg" style="background:linear-gradient(135deg,#0099BB,var(--clr-secondary));box-shadow:0 4px 20px rgba(0,212,255,0.3);">
+                ✅ Submit Registration
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="auth-footer" style="margin-top:24px;">
+        Already have an account? <a href="vendor-login.html">Sign in here →</a>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/vendor.js"></script>
+  <script>
+    // Password strength checker
+    document.getElementById('vr-pw')?.addEventListener('input', function() {
+      const val = this.value;
+      const bar = document.getElementById('pw-strength-bar');
+      const text = document.getElementById('pw-strength-text');
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const levels = [
+        { pct: 0,   color: 'var(--clr-danger)',  label: '' },
+        { pct: 25,  color: 'var(--clr-danger)',  label: '🔴 Weak' },
+        { pct: 50,  color: 'var(--clr-warning)', label: '🟡 Fair' },
+        { pct: 75,  color: '#FF9500',            label: '🟠 Good' },
+        { pct: 100, color: 'var(--clr-success)', label: '🟢 Strong' },
+      ];
+
+      const lvl = levels[score];
+      bar.style.width  = lvl.pct + '%';
+      bar.style.background = lvl.color;
+      text.textContent = lvl.label;
+    });
+
+    // Summary generator
+    function updateSummary() {
+      const name  = document.getElementById('vr-name')?.value;
+      const email = document.getElementById('vr-email')?.value;
+      const biz   = document.getElementById('vr-business')?.value;
+      const phone = document.getElementById('vr-phone')?.value;
+      const gst   = document.getElementById('vr-gst')?.value;
+      const pan   = document.getElementById('vr-pan')?.value;
+
+      document.getElementById('reg-summary').innerHTML = `
+        <strong>Name:</strong> ${name || '—'}<br/>
+        <strong>Business:</strong> ${biz || '—'}<br/>
+        <strong>Email:</strong> ${email || '—'}<br/>
+        <strong>Phone:</strong> ${phone || '—'}<br/>
+        <strong>GST:</strong> ${gst || '—'}<br/>
+        <strong>PAN:</strong> ${pan || '—'}
+      `;
+    }
+
+    document.getElementById('next-2')?.addEventListener('click', updateSummary, { capture: false });
+    document.getElementById('back-3')?.addEventListener('click', () => {}, { capture: false });
+  </script>
+</body>
+</html>

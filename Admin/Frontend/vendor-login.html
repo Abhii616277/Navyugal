@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Login — Navyugal</title>
+  <meta name="description" content="Vendor login portal for Navyugal. Access your vendor dashboard." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .login-split {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .login-left {
+      flex: 1;
+      background: linear-gradient(145deg, rgba(0,212,255,0.10), rgba(108,99,255,0.08));
+      border-right: 1px solid var(--border-glass);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 48px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-left::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: var(--clr-secondary);
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.10;
+      top: -100px; right: -100px;
+    }
+
+    .login-left .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 40px;
+    }
+    .login-left .brand img { width: 52px; height: 52px; object-fit: contain; }
+    .login-left .brand span { color: var(--clr-secondary); }
+
+    .login-left h2 { font-family: var(--font-head); font-size: 1.9rem; font-weight: 700; margin-bottom: 16px; }
+    .login-left p  { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7; max-width: 380px; margin-bottom: 32px; }
+
+    .vendor-perks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .perk-item .perk-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--clr-secondary), var(--clr-primary));
+      flex-shrink: 0;
+    }
+
+    .login-right {
+      width: 480px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 48px;
+    }
+
+    .vendor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      background: rgba(0,212,255,0.10);
+      border: 1px solid rgba(0,212,255,0.25);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--clr-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .login-left { display: none; }
+      .login-right { width: 100%; padding: 40px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg"><div class="blob-3"></div></div>
+
+  <div class="login-split">
+    <!-- Left panel -->
+    <div class="login-left">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <span>Navyu</span>gal
+      </div>
+      <h2>Vendor Partner<br />Portal</h2>
+      <p>Join thousands of vendors who trust Navyugal to connect with customers and grow their business.</p>
+
+      <div class="vendor-perks">
+        <div class="perk-item"><span class="perk-dot"></span>Quick document-based verification</div>
+        <div class="perk-item"><span class="perk-dot"></span>Track your verification status live</div>
+        <div class="perk-item"><span class="perk-dot"></span>Manage your business profile</div>
+        <div class="perk-item"><span class="perk-dot"></span>Connect with verified customers</div>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="login-right">
+      <div class="auth-container anim-fade-up">
+        <div class="auth-card glass-card">
+          <div class="auth-header">
+            <img class="auth-logo" src="assets/logo.png" alt="Logo" />
+            <div class="vendor-badge">🏢 Vendor Portal</div>
+            <h1 class="auth-title">Vendor Login</h1>
+            <p class="auth-subtitle">Access your vendor dashboard</p>
+          </div>
+
+          <form id="vendor-login-form" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="v-email">Business Email</label>
+              <div class="input-icon-wrapper">
+                <span class="field-icon">✉️</span>
+                <input
+                  type="email"
+                  id="v-email"
+                  class="form-control"
+                  placeholder="you@business.com"
+                  autocomplete="email"
+                />
+              </div>
+              <div class="form-error">Enter a valid email address</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="v-password">Password</label>
+              <div class="input-icon-wrapper input-with-eye">
+                <span class="field-icon">🔒</span>
+                <input
+                  type="password"
+                  id="v-password"
+                  class="form-control"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                />
+                <button type="button" class="toggle-pw">👁️</button>
+              </div>
+              <div class="form-error">Password is required</div>
+            </div>
+
+            <div class="mb-24"></div>
+
+            <button type="submit" class="btn btn-primary btn-full btn-lg" style="background:linear-gradient(135deg,#0099BB,var(--clr-secondary));box-shadow:0 4px 20px rgba(0,212,255,0.3);">
+              🔑 Sign In
+            </button>
+          </form>
+
+          <div class="form-divider">or</div>
+
+          <a href="vendor-register.html" class="btn btn-secondary btn-full" style="text-align:center;">
+            📝 Register as a Vendor
+          </a>
+
+          <div class="auth-footer" style="margin-top:20px;">
+            <a href="index.html">← Back to Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/vendor.js"></script>
+</body>
+</html>

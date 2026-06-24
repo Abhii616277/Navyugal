@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navyugal Admin Portal — Home</title>
+  <meta name="description" content="Navyugal's unified admin portal. Access the admin, vendor, and customer panels securely." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ── Home page specific ── */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 50px;
+      background: rgba(108, 99, 255, 0.12);
+      border: 1px solid rgba(108, 99, 255, 0.3);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--clr-primary-lt);
+      margin-bottom: 28px;
+    }
+
+    .hero-title {
+      font-family: var(--font-head);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      max-width: 700px;
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin-bottom: 56px;
+      line-height: 1.7;
+    }
+
+    /* ── Panel Cards ── */
+    .panels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    @media (max-width: 700px) {
+      .panels-grid { grid-template-columns: 1fr; max-width: 380px; }
+    }
+
+    .panel-card {
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      backdrop-filter: blur(var(--blur-md));
+      border: 1px solid var(--border-glass);
+      box-shadow: var(--shadow-card);
+      transition: var(--transition-normal);
+    }
+
+    .panel-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity var(--transition-normal);
+    }
+
+    .panel-card.admin::before   { background: radial-gradient(circle at 50% 0%, rgba(108, 99, 255, 0.2), transparent 60%); }
+    .panel-card.vendor::before  { background: radial-gradient(circle at 50% 0%, rgba(0, 212, 255, 0.2), transparent 60%); }
+    .panel-card.customer::before{ background: radial-gradient(circle at 50% 0%, rgba(0, 229, 160, 0.2), transparent 60%); }
+
+    .panel-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-card), 0 20px 60px rgba(0,0,0,0.3);
+    }
+
+    .panel-card.admin:hover   { border-color: rgba(108, 99, 255, 0.4); box-shadow: var(--shadow-card), var(--shadow-glow); }
+    .panel-card.vendor:hover  { border-color: rgba(0, 212, 255, 0.4);  box-shadow: var(--shadow-card), 0 0 30px rgba(0,212,255,0.2); }
+    .panel-card.customer:hover{ border-color: rgba(0, 229, 160, 0.4);  box-shadow: var(--shadow-card), 0 0 30px rgba(0,229,160,0.2); }
+
+    .panel-card:hover::before { opacity: 1; }
+
+    .panel-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-card.admin    .panel-icon-wrap { background: rgba(108, 99, 255, 0.15); }
+    .panel-card.vendor   .panel-icon-wrap { background: rgba(0, 212, 255, 0.15); }
+    .panel-card.customer .panel-icon-wrap { background: rgba(0, 229, 160, 0.15); }
+
+    .panel-title {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition-fast);
+      border: 1px solid var(--border-glass);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-primary);
+    }
+
+    .panel-card.admin .panel-link-btn.primary {
+      background: linear-gradient(135deg, var(--clr-primary), #8B60FF);
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(108,99,255,0.35);
+    }
+    .panel-card.vendor .panel-link-btn.primary {
+      background: linear-gradient(135deg, #0099BB, var(--clr-secondary));
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(0,212,255,0.3);
+    }
+    .panel-card.customer .panel-link-btn.primary {
+      background: linear-gradient(135deg, #00A06B, var(--clr-success));
+      border-color: transparent;
+      box-shadow: 0 4px 16px rgba(0,229,160,0.3);
+    }
+
+    .panel-link-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    /* ── Footer ── */
+    .home-footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-glass);
+    }
+
+    /* ── Stats Row ── */
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: var(--font-head);
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--clr-primary), var(--clr-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="page-bg"><div class="blob-3"></div></div>
+
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-brand">
+        <img src="assets/logo.png" alt="Navyugal Logo" />
+        <span>Navyu</span>gal
+      </div>
+      <div class="navbar-links">
+        <a href="admin-login.html" class="nav-link">Admin</a>
+        <a href="vendor-login.html" class="nav-link">Vendor</a>
+        <a href="customer-login.html" class="nav-link">Customer</a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <main class="hero">
+      <div class="hero-badge">
+        <span>🚀</span> Navyugal Admin Portal v1.0
+      </div>
+
+      <h1 class="hero-title anim-fade-up">
+        One Portal.<br />
+        <span class="gradient-text">Three Panels.</span>
+      </h1>
+
+      <p class="hero-sub anim-fade-up anim-delay-1">
+        Manage your administrators, vendors, and customers from a single,
+        beautifully designed control center. Secure. Fast. Intuitive.
+      </p>
+
+      <!-- Live stats from localStorage -->
+      <div class="hero-stats anim-fade-up anim-delay-2" id="home-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="hs-vendors">0</div>
+          <div class="hero-stat-label">Registered Vendors</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="hs-customers">0</div>
+          <div class="hero-stat-label">Registered Customers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="hs-verified">0</div>
+          <div class="hero-stat-label">Verified Users</div>
+        </div>
+      </div>
+
+      <!-- Panel Cards -->
+      <div class="panels-grid">
+        <!-- Admin Panel -->
+        <div class="panel-card admin anim-fade-up anim-delay-2">
+          <div class="panel-icon-wrap">🛡️</div>
+          <div class="panel-title">Admin Panel</div>
+          <p class="panel-desc">Manage users, verify vendors & customers, and oversee the entire platform.</p>
+          <div class="panel-links">
+            <a href="admin-login.html" class="panel-link-btn primary">🔐 Admin Login</a>
+          </div>
+        </div>
+
+        <!-- Vendor Panel -->
+        <div class="panel-card vendor anim-fade-up anim-delay-3">
+          <div class="panel-icon-wrap">🏢</div>
+          <div class="panel-title">Vendor Panel</div>
+          <p class="panel-desc">Register your business, submit documents, and track your verification status.</p>
+          <div class="panel-links">
+            <a href="vendor-login.html"    class="panel-link-btn primary">🔑 Vendor Login</a>
+            <a href="vendor-register.html" class="panel-link-btn">📝 Register as Vendor</a>
+          </div>
+        </div>
+
+        <!-- Customer Panel -->
+        <div class="panel-card customer anim-fade-up anim-delay-4">
+          <div class="panel-icon-wrap">👤</div>
+          <div class="panel-title">Customer Panel</div>
+          <p class="panel-desc">Create your customer account, get verified, and access Navyugal services.</p>
+          <div class="panel-links">
+            <a href="customer-login.html" class="panel-link-btn primary">🔑 Customer Login</a>
+            <a href="customer-reg.html"   class="panel-link-btn">📝 Register as Customer</a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="home-footer">
+      © 2026 Navyugal. All rights reserved. Built with ❤️ for a better tomorrow.
+    </footer>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    // Live stats
+    document.addEventListener('DOMContentLoaded', () => {
+      const vendors   = getAllVendors();
+      const customers = getAllCustomers();
+      const verified  = [...vendors, ...customers].filter(u => u.status === 'verified').length;
+
+      document.getElementById('hs-vendors').textContent   = vendors.length;
+      document.getElementById('hs-customers').textContent = customers.length;
+      document.getElementById('hs-verified').textContent  = verified;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Dashboard — Navyugal</title>
+  <meta name="description" content="Vendor dashboard — view your verification status and profile details." />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .main-content { position: relative; z-index: 1; }
+
+    @media (max-width: 900px) {
+      .profile-status-row { grid-template-columns: 1fr !important; }
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(var(--blur-md));
+      border: 1px solid var(--border-glass);
+      border-radius: var(--radius-lg);
+    }
+
+    .status-banner {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 28px;
+      border: 1px solid;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-banner.pending  { background: rgba(255,184,0,0.08);  border-color: rgba(255,184,0,0.25);  color: var(--clr-warning); }
+    .status-banner.verified { background: rgba(0,229,160,0.08);  border-color: rgba(0,229,160,0.25);  color: var(--clr-success); }
+    .status-banner.rejected { background: rgba(255,77,106,0.08); border-color: rgba(255,77,106,0.25); color: var(--clr-danger);  }
+
+    .steps-progress {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .progress-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-glass);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-step.done    { border-color: rgba(0,229,160,0.25); color: var(--clr-success); }
+    .progress-step.active  { border-color: rgba(255,184,0,0.25); color: var(--clr-warning); }
+    .progress-step.pending-step { border-color: var(--border-glass); color: var(--text-muted); }
+
+    .progress-step .ps-icon { font-size: 1.1rem; width: 24px; text-align: center; }
+    .progress-step .ps-label { flex: 1; font-weight: 500; }
+    .progress-step .ps-status { font-size: 0.78rem; }
+
+    .doc-verify-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 600px) { .doc-verify-grid { grid-template-columns: 1fr; } }
+
+    .doc-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-glass);
+    }
+
+    .doc-item-icon { font-size: 1.3rem; }
+    .doc-item-name { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+    .doc-item-sub  { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+    .doc-item-badge { margin-left: auto; }
+  </style>
+</head>
+<body>
+  <div class="page-bg"><div class="blob-3"></div></div>
+
+  <div class="page-wrapper" style="flex-direction:row;" id="vendor-dashboard-root">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo.png" alt="Logo" />
+        <span style="background:linear-gradient(135deg,var(--clr-secondary),var(--clr-primary));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Navyugal</span>
+      </div>
+
+      <div class="sidebar-section-title">Vendor</div>
+      <a href="vendor-dashboard.html" class="sidebar-link active">
+        <span class="link-icon">📊</span> My Dashboard
+      </a>
+      <a href="vendor-register.html" class="sidebar-link">
+        <span class="link-icon">📝</span> Update Profile
+      </a>
+
+      <div class="sidebar-section-title">Account</div>
+      <a href="index.html" class="sidebar-link">
+        <span class="link-icon">🏠</span> Home
+      </a>
+      <a href="#" class="sidebar-link" id="vd-logout">
+        <span class="link-icon">🚪</span> Logout
+      </a>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="sidebar-avatar" id="vd-avatar-letter">V</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name" id="vd-name">Vendor</div>
+            <div class="sidebar-user-role">Vendor Partner</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <h1 class="page-title">Vendor Dashboard</h1>
+        <p class="page-subtitle">Track your verification progress and manage your profile</p>
+      </div>
+
+      <!-- Status Banner -->
+      <div id="vd-status-banner" class="status-banner pending">
+        <span>⏳</span>
+        <span>Your account is under review. Admin will verify your documents shortly.</span>
+      </div>
+
+      <!-- Profile + Status Row -->
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:20px;margin-bottom:20px;" class="profile-status-row">
+
+        <!-- Profile Card -->
+        <div class="section-card glass-card" style="padding:28px;">
+          <div class="profile-header">
+            <div class="profile-avatar" id="vd-avatar-big">V</div>
+            <div class="profile-info">
+              <div class="profile-name" id="vd-name-big">—</div>
+              <div class="profile-email" id="vd-email-big">—</div>
+              <div class="profile-status" id="vd-status"></div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">📞 Phone</div>
+              <div class="info-value" id="vd-phone">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">🏢 Business</div>
+              <div class="info-value" id="vd-business">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">📄 GST Number</div>
+              <div class="info-value" id="vd-gst">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">🪪 PAN Card</div>
+              <div class="info-value" id="vd-pan">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">🆔 Aadhaar</div>
+              <div class="info-value" id="vd-aadhaar">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">📅 Registered On</div>
+              <div class="info-value" id="vd-date">—</div>
+            </div>
+            <div class="info-item" style="grid-column:1/-1;">
+              <div class="info-label">📎 Service Certificate</div>
+              <div class="info-value" id="vd-cert">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verification Progress -->
+        <div class="section-card glass-card" style="padding:24px;">
+          <div class="section-title" style="margin-bottom:8px;">Verification Progress</div>
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:4px;">Your documents are being reviewed by our admin team.</p>
+
+          <div class="steps-progress">
+            <div class="progress-step done">
+              <span class="ps-icon">✅</span>
+              <span class="ps-label">Registration Submitted</span>
+              <span class="ps-status">Done</span>
+            </div>
+            <div class="progress-step done">
+              <span class="ps-icon">✅</span>
+              <span class="ps-label">Documents Received</span>
+              <span class="ps-status">Done</span>
+            </div>
+            <div class="progress-step active" id="review-step">
+              <span class="ps-icon">⏳</span>
+              <span class="ps-label">Admin Review</span>
+              <span class="ps-status" id="review-status-text">In Progress</span>
+            </div>
+            <div class="progress-step pending-step" id="final-step">
+              <span class="ps-icon">🔒</span>
+              <span class="ps-label">Account Activated</span>
+              <span class="ps-status">Pending</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Document Status -->
+      <div class="section-card glass-card" style="padding:24px;">
+        <div class="section-title">Submitted Documents</div>
+        <div class="doc-verify-grid">
+          <div class="doc-item">
+            <span class="doc-item-icon">📄</span>
+            <div>
+              <div class="doc-item-name">GST Certificate</div>
+              <div class="doc-item-sub" id="doc-gst-val">—</div>
+            </div>
+            <div class="doc-item-badge" id="doc-gst-badge"></div>
+          </div>
+          <div class="doc-item">
+            <span class="doc-item-icon">🪪</span>
+            <div>
+              <div class="doc-item-name">PAN Card</div>
+              <div class="doc-item-sub" id="doc-pan-val">—</div>
+            </div>
+            <div class="doc-item-badge" id="doc-pan-badge"></div>
+          </div>
+          <div class="doc-item">
+            <span class="doc-item-icon">🆔</span>
+            <div>
+              <div class="doc-item-name">Aadhaar Card</div>
+              <div class="doc-item-sub" id="doc-aadhaar-val">—</div>
+            </div>
+            <div class="doc-item-badge" id="doc-aadhaar-badge"></div>
+          </div>
+          <div class="doc-item">
+            <span class="doc-item-icon">📎</span>
+            <div>
+              <div class="doc-item-name">Service Certificate</div>
+              <div class="doc-item-sub" id="doc-cert-val">—</div>
+            </div>
+            <div class="doc-item-badge" id="doc-cert-badge"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/vendor.js"></script>
+  <script>
+    // Extra: populate duplicate elements and doc section
+    document.addEventListener('DOMContentLoaded', () => {
+      const session = getSession();
+      if (!session) return;
+      const vendor = findVendorByEmail(session.email);
+      if (!vendor) return;
+
+      // Big avatar
+      document.getElementById('vd-avatar-big').textContent = (vendor.fullName?.[0] || 'V').toUpperCase();
+      document.getElementById('vd-name-big').textContent  = vendor.fullName;
+      document.getElementById('vd-email-big').textContent = vendor.email;
+
+      // Doc section
+      const docBadge = statusBadge(vendor.status);
+      ['gst','pan','aadhaar','cert'].forEach(key => {
+        const valMap = { gst: vendor.gstNumber, pan: vendor.panCard, aadhaar: vendor.aadhaarCard ? '••••'+vendor.aadhaarCard.slice(-4) : '—', cert: vendor.serviceCertificate };
+        const valEl   = document.getElementById(`doc-${key}-val`);
+        const badgeEl = document.getElementById(`doc-${key}-badge`);
+        if (valEl)   valEl.textContent = valMap[key] || '—';
+        if (badgeEl) badgeEl.innerHTML = docBadge;
+      });
+
+      // Status banner & progress steps
+      const bannerEl = document.getElementById('vd-status-banner');
+      const reviewEl = document.getElementById('review-step');
+      const finalEl  = document.getElementById('final-step');
+
+      if (vendor.status === 'verified') {
+        bannerEl.className = 'status-banner verified';
+        bannerEl.innerHTML = '<span>✅</span><span>Your account has been verified! You now have full access to all services.</span>';
+        if (reviewEl) { reviewEl.className = 'progress-step done'; reviewEl.querySelector('.ps-icon').textContent = '✅'; reviewEl.querySelector('.ps-status').textContent = 'Done'; }
+        if (finalEl)  { finalEl.className  = 'progress-step done'; finalEl.querySelector('.ps-icon').textContent  = '✅'; finalEl.querySelector('.ps-status').textContent  = 'Active'; finalEl.querySelector('.ps-label').textContent = 'Account Activated'; }
+      } else if (vendor.status === 'rejected') {
+        bannerEl.className = 'status-banner rejected';
+        bannerEl.innerHTML = '<span>❌</span><span>Your verification was rejected. Please contact support for assistance.</span>';
+        if (reviewEl) { reviewEl.className = 'progress-step'; reviewEl.querySelector('.ps-icon').textContent = '❌'; reviewEl.querySelector('.ps-status').textContent = 'Rejected'; }
+      }
+    });
+  </script>
+</body>
+</html>
